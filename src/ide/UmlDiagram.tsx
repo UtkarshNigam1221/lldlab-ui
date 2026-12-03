@@ -1,6 +1,6 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { IconButton } from '../components/IconButton';
-import { cx } from '../internal/cx';
+import { cx, FOCUS_RING } from '../internal/cx';
 import type { NativeProps } from '../internal/poly';
 import { UmlClass } from './UmlClass';
 
@@ -32,7 +32,7 @@ const ZOOM_STEP = 0.25;
 /** Plain-language description of a diagram for screen readers. */
 export function describeDiagram(label: string, nodes: UmlNode[], edges: UmlEdge[]): string {
   const byId = new Map(nodes.map((n) => [n.id, n.name]));
-  const classes = nodes.map((n) => (n.stereotype ? `${n.name} (${n.stereotype})` : n.name)).join(', ');
+  const classes = nodes.map(nodeName).join(', ');
   const rels = edges
     .filter((e) => byId.has(e.from) && byId.has(e.to))
     .map((e) => {
@@ -41,6 +41,11 @@ export function describeDiagram(label: string, nodes: UmlNode[], edges: UmlEdge[
     })
     .join('; ');
   return `${label}. Classes: ${classes}.${rels ? ` Relationships: ${rels}.` : ''}`;
+}
+
+/** A node's accessible name: its name, plus the stereotype in brackets. */
+function nodeName(n: UmlNode): string {
+  return n.stereotype ? `${n.name} (${n.stereotype})` : n.name;
 }
 
 type Point = { x: number; y: number };
@@ -62,10 +67,15 @@ export type UmlDiagramProps = NativeProps<'figure', {
   /** Small inline diagram: no zoom controls, scaled to fit the width. */
   compact?: boolean;
   pattern?: 'dots' | 'none';
+  /**
+   * Makes every class box a button: called with the node's `id` on click, Enter or Space.
+   * Without it the boxes are static and not focusable.
+   */
+  onNodeClick?: (id: string) => void;
   children?: never;
 }>;
 
-export function UmlDiagram({ label, nodes, edges, direction = 'TB', zoomable = true, compact, pattern = 'dots', ...rest }: UmlDiagramProps) {
+export function UmlDiagram({ label, nodes, edges, direction = 'TB', zoomable = true, compact, pattern = 'dots', onNodeClick, ...rest }: UmlDiagramProps) {
   // Marker ids go into url(#…), so keep only safe characters from React's generated id.
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const nodeRefs = useRef(new Map<string, HTMLDivElement>());
@@ -145,6 +155,18 @@ export function UmlDiagram({ label, nodes, edges, direction = 'TB', zoomable = t
   }, [layout]);
 
   const scale = compact ? fit : zoom;
+  const interactive = onNodeClick !== undefined;
+  // Button keyboard behaviour: Enter activates on keydown, Space on keyup (and must not scroll the viewport).
+  const nodeKeyDown = (e: KeyboardEvent<HTMLDivElement>, nodeId: string) => {
+    if (e.target !== e.currentTarget) return;
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      onNodeClick?.(nodeId);
+    } else if (e.key === ' ') e.preventDefault();
+  };
+  const nodeKeyUp = (e: KeyboardEvent<HTMLDivElement>, nodeId: string) => {
+    if (e.target === e.currentTarget && e.key === ' ') onNodeClick?.(nodeId);
+  };
   const descId = `${id}-desc`;
   return (
     <figure {...rest} className="relative min-w-0 max-w-full overflow-hidden rounded-xl border border-border-subtle bg-surface-subtle">
@@ -169,7 +191,8 @@ export function UmlDiagram({ label, nodes, edges, direction = 'TB', zoomable = t
         className={cx('min-h-40 overflow-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-cobalt', pattern === 'dots' && 'bg-pattern-dots', compact ? 'max-h-64' : 'max-h-[36rem]', zoomable && !compact && 'pt-space-2xl')}
       >
         <div
-          role="img"
+          // An img's children are hidden from assistive tech, so a diagram with clickable classes is a group of buttons.
+          role={interactive ? 'group' : 'img'}
           aria-label={label}
           aria-describedby={descId}
           className={layout ? 'relative origin-top-left' : 'flex flex-wrap gap-space-md p-space-md'}
@@ -225,8 +248,16 @@ export function UmlDiagram({ label, nodes, edges, direction = 'TB', zoomable = t
                 if (el) nodeRefs.current.set(n.id, el);
                 else nodeRefs.current.delete(n.id);
               }}
-              className={layout ? 'absolute' : undefined}
+              className={interactive ? cx(layout && 'absolute', 'flex cursor-pointer rounded-lg', FOCUS_RING) : layout ? 'absolute' : undefined}
               style={layout?.nodes[n.id] ? { left: layout.nodes[n.id].x, top: layout.nodes[n.id].y } : undefined}
+              {...(interactive && {
+                role: 'button',
+                tabIndex: 0,
+                'aria-label': nodeName(n),
+                onClick: () => onNodeClick(n.id),
+                onKeyDown: (e: KeyboardEvent<HTMLDivElement>) => nodeKeyDown(e, n.id),
+                onKeyUp: (e: KeyboardEvent<HTMLDivElement>) => nodeKeyUp(e, n.id),
+              })}
             >
               <UmlClass name={n.name} stereotype={n.stereotype} attributes={n.attributes} methods={n.methods} tag={n.tag} emphasis={n.emphasis} dashed={n.dashed} size={compact ? 'sm' : 'md'} />
             </div>

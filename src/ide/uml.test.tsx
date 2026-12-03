@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { UmlClass, UmlDiagram, type UmlEdge, type UmlNode } from '../index';
 import { describeDiagram } from './UmlDiagram';
 
@@ -63,5 +63,51 @@ describe('UmlDiagram', () => {
     render(<UmlDiagram label="mini" nodes={NODES} edges={EDGES} compact />);
     expect(screen.queryByRole('button', { name: 'Zoom in' })).toBeNull();
     expect(screen.getByRole('region', { name: 'mini diagram' })).toHaveAttribute('tabindex', '0');
+  });
+});
+
+describe('UmlDiagram onNodeClick', () => {
+  it('without a handler the boxes are static: no buttons, no tab stops, still an image', async () => {
+    const { container } = render(<UmlDiagram label="d" nodes={NODES} edges={EDGES} zoomable={false} />);
+    await waitFor(() => expect(container.querySelectorAll('path[data-edge]')).toHaveLength(2));
+    expect(screen.queryAllByRole('button')).toHaveLength(0);
+    const boxes = [...container.querySelectorAll<HTMLElement>('[data-node]')];
+    expect(boxes.every((b) => !b.hasAttribute('tabindex') && !b.hasAttribute('role') && b.className === 'absolute')).toBe(true);
+    expect(screen.getByRole('img', { name: 'd' })).toBeInTheDocument();
+  });
+  it('makes each box a named button that reports its id on click', async () => {
+    const onNodeClick = vi.fn();
+    const { container } = render(<UmlDiagram label="d" nodes={NODES} edges={EDGES} zoomable={false} onNodeClick={onNodeClick} />);
+    await waitFor(() => expect(container.querySelectorAll('path[data-edge]')).toHaveLength(2));
+    const group = screen.getByRole('group', { name: 'd' });
+    expect(group).toHaveAccessibleDescription(/PricingContext aggregates Strategy/);
+    expect(screen.queryByRole('img', { name: 'd' })).toBeNull();
+    expect(screen.getAllByRole('button').map((b) => b.getAttribute('aria-label'))).toEqual(['PricingContext', 'Strategy (interface)', 'HourlyStrategy']);
+    const strat = screen.getByRole('button', { name: 'Strategy (interface)' });
+    expect(strat).toHaveAttribute('tabindex', '0');
+    expect(strat).toHaveClass('absolute', 'focus-visible:outline-brand-cobalt');
+    await userEvent.click(screen.getByText('+ compute(): Money'));
+    expect(onNodeClick).toHaveBeenCalledExactlyOnceWith('strat');
+  });
+  it('activates with Enter and Space from the keyboard', async () => {
+    const onNodeClick = vi.fn();
+    render(<UmlDiagram label="d" nodes={NODES} edges={EDGES} zoomable={false} onNodeClick={onNodeClick} />);
+    await userEvent.tab(); // the scrollable viewport
+    await userEvent.tab();
+    expect(screen.getByRole('button', { name: 'PricingContext' })).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    expect(onNodeClick).toHaveBeenLastCalledWith('ctx');
+    await userEvent.tab();
+    expect(screen.getByRole('button', { name: 'Strategy (interface)' })).toHaveFocus();
+    await userEvent.keyboard(' ');
+    expect(onNodeClick).toHaveBeenLastCalledWith('strat');
+    expect(onNodeClick).toHaveBeenCalledTimes(2);
+  });
+  it('keeps the zoom controls working', async () => {
+    const onNodeClick = vi.fn();
+    render(<UmlDiagram label="d" nodes={NODES} edges={EDGES} onNodeClick={onNodeClick} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Zoom in' }));
+    expect(screen.getByText('125%')).toBeInTheDocument();
+    expect(onNodeClick).not.toHaveBeenCalled();
   });
 });
