@@ -1,5 +1,6 @@
 import type { Story } from '@ladle/react';
-import { Stack, UmlClass, UmlDiagram } from '../index';
+import { useState } from 'react';
+import { Stack, Text, UmlClass, UmlDiagram } from '../index';
 import { STRATEGY_EDGES, STRATEGY_NODES } from './fixtures';
 
 export default { title: 'UML' };
@@ -13,6 +14,16 @@ export const Classes: Story = () => (
 );
 
 export const Diagram: Story = () => <UmlDiagram label="Strategy pattern" nodes={STRATEGY_NODES} edges={STRATEGY_EDGES} />;
+
+export const ClickableDiagram: Story = () => {
+  const [opened, setOpened] = useState<string | null>(null);
+  return (
+    <Stack gap="sm">
+      <UmlDiagram label="Strategy pattern" nodes={STRATEGY_NODES} edges={STRATEGY_EDGES} onNodeClick={setOpened} />
+      <Text aria-live="polite">{opened ? `Opened ${opened}` : 'Click a class, or Tab to one and press Enter or Space.'}</Text>
+    </Stack>
+  );
+};
 
 export const CompactDiagram: Story = () => (
   <UmlDiagram

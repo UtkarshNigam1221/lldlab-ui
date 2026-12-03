@@ -1472,9 +1472,11 @@ A class diagram laid out automatically (dagre), with UML relationship arrows, zo
 | `zoomable` | `boolean`: zoom buttons (50–200%) | `true` |
 | `compact` | `boolean`: small inline diagram, no zoom controls, scaled to fit the width | `false` |
 | `pattern` | `'dots' \| 'none'` | `'dots'` |
+| `onNodeClick` | `(id: string) => void`: makes every class box a button | none |
 
 - **Layout:** the class boxes are measured, then laid out after mount (safe with server rendering). A simple wrapped grid shows until the layout is ready.
 - **Pan:** the diagram scrolls inside itself; focus it and use the arrow keys, or scroll.
+- **Clickable classes:** with `onNodeClick`, each box is a focusable `role="button"` named after the class (and its stereotype, e.g. "Strategy (interface)"). Click, Enter or Space calls `onNodeClick(node.id)`, and the canvas becomes a `group` instead of an `img` so the buttons are reachable. Without it the boxes are static and add no tab stops.
 - **Arrows:** association and dependency use an open arrow (dependency dashed), inheritance and realization a hollow triangle (realization dashed), aggregation a hollow diamond and composition a filled diamond at the `from` end.
 
 ```tsx
@@ -1483,6 +1485,11 @@ A class diagram laid out automatically (dagre), with UML relationship arrows, zo
   nodes={[{ id: 'ctx', name: 'PricingContext' }, { id: 's', name: 'Strategy', stereotype: 'interface' }, { id: 'h', name: 'HourlyStrategy' }]}
   edges={[{ from: 'ctx', to: 's', kind: 'aggregation' }, { from: 'h', to: 's', kind: 'realization' }]}
 />
+```
+
+```tsx
+// Open the file behind a node: ids are whatever you put on the nodes.
+<UmlDiagram label="Workspace" nodes={files} edges={imports} onNodeClick={(path) => openFile(path)} />
 ```
 
 ---
