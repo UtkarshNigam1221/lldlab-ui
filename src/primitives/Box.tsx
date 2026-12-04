@@ -18,7 +18,7 @@ export const SURFACE_TONE: Record<SurfaceTone, string> = {
 const RADIUS = { none: '', sm: 'rounded', md: 'rounded-lg', lg: 'rounded-xl' } as const;
 const BORDER = { none: '', subtle: 'border border-border-subtle', strong: 'border border-border-strong' } as const;
 const SHADOW = { none: '', sm: 'shadow-sm', md: 'shadow-md' } as const;
-const HEIGHT = { sm: 'h-[20rem]', md: 'h-[28rem]', lg: 'h-[32rem]', xl: 'h-[40rem]', 'below-appbar': 'h-[calc(100dvh-4rem)]' } as const;
+const HEIGHT = { sm: 'h-[20rem]', md: 'h-[28rem]', lg: 'h-[32rem]', xl: 'h-[40rem]', 'below-appbar': 'h-[calc(100dvh-var(--spacing-appbar))]' } as const;
 
 type BoxOwnProps = {
   padding?: Responsive<Space>;
@@ -28,7 +28,7 @@ type BoxOwnProps = {
   shadow?: keyof typeof SHADOW;
   /** Greys out and disables the content (inert), e.g. a panel waiting on a runtime. */
   dimmed?: boolean;
-  /** Fixed height: sm 20rem, md 28rem, lg 32rem, xl 40rem (e.g. an editor outside full screen); below-appbar: the viewport under an `md` AppBar (4rem). */
+  /** Fixed height: sm 20rem, md 28rem, lg 32rem, xl 40rem (e.g. an editor outside full screen); below-appbar: the viewport under an `md` AppBar (`--spacing-appbar`). */
   height?: keyof typeof HEIGHT;
   /** Take the parent's full height. */
   fill?: boolean;

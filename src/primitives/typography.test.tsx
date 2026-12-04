@@ -67,6 +67,6 @@ describe('Eyebrow, Code, CodeBlock', () => {
     const pre = screen.getByText('func main() {}').closest('pre')!;
     expect(pre).toHaveAttribute('tabindex', '0');
     expect(pre).toHaveClass('overflow-x-auto');
-    expect(screen.getByText('go')).toBeInTheDocument();
+    expect(screen.getByText('Go')).toBeInTheDocument();
   });
 });

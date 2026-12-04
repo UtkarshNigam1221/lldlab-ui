@@ -9,6 +9,12 @@ const TONE = {
   subtle: { root: 'code-subtle border border-border-subtle bg-code-bg-subtle', header: 'border-border-subtle text-on-surface-variant' },
 } as const;
 
+/** Display names for the header when there's no title; other ids show as given. */
+const LANGUAGE_NAME: Record<string, string> = {
+  ts: 'TypeScript', tsx: 'TypeScript', typescript: 'TypeScript', js: 'JavaScript', jsx: 'JavaScript', javascript: 'JavaScript',
+  py: 'Python', python: 'Python', go: 'Go', java: 'Java', json: 'JSON', bash: 'Bash', sh: 'Shell',
+};
+
 export type CodeBlockProps = NativeProps<'figure', {
   language?: string;
   /** Syntax-highlight string children (ts, tsx, js, jsx, python, go, java, json, bash). */
@@ -57,14 +63,14 @@ export function CodeBlock({ language, highlight, title, meta, actions, lineNumbe
   const t = TONE[tone];
   const code = typeof children === 'string' ? children.replace(/\n$/, '') : null;
   const lang = highlight && code !== null ? resolveLanguage(language) : undefined;
-  const heading = title ?? language;
+  const heading = title ?? (language && (LANGUAGE_NAME[language] ?? language));
   let body: ReactNode = children;
   if (code !== null && lang) body = <Highlighted code={code} language={lang} numbered={lineNumbers} />;
   else if (code !== null && lineNumbers) body = <Lines numbered lines={code.split('\n').map((l) => [{ content: l, className: '' }])} />;
   return (
     <figure {...rest} data-theme={tone === 'dark' ? 'dark' : undefined} className={cx('min-w-0 max-w-full overflow-hidden', !bare && cx('rounded-xl', t.root))}>
       {!bare && (heading || meta || actions) && (
-        <figcaption className={cx('flex min-w-0 flex-wrap items-center gap-space-sm border-b px-space-md py-space-xs font-label text-label', t.header)}>
+        <figcaption className={cx('flex min-w-0 flex-wrap items-center gap-space-sm border-b px-space-md py-space-xs font-label-mono text-label-mono', t.header)}>
           {heading && <span className="min-w-0 truncate">{heading}</span>}
           {meta}
           {actions && <span className="ml-auto flex shrink-0 items-center gap-space-xs">{actions}</span>}

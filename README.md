@@ -14,7 +14,7 @@ Design-system components for [LLD Lab](https://lldlab.com), built for React 19 a
 
 **Quick links:** [What's new in 0.6.0](#whats-new-in-060) · [Install](#install) · [Setup](#setup) · [Component index](#component-index) · [Mobile navigation](#mobile-navigation) · [Design tokens](#design-tokens) · [Troubleshooting](#troubleshooting)
 
-1. [What's new in 0.6.0](#whats-new-in-060) · [0.4.0](#whats-new-in-040) · [0.3.0](#whats-new-in-030)
+1. [What's new in 0.6.0](#whats-new-in-060) · [0.5.0](#whats-new-in-050) · [0.4.0](#whats-new-in-040) · [0.3.0](#whats-new-in-030)
 1. [Install](#install)
 2. [Setup](#setup)
    - [1. Styles](#1-styles) · [2. Fonts](#2-fonts) · [3. Icons](#3-icons) · [4. Use it](#4-use-it)
@@ -47,10 +47,18 @@ Labels are sentence case in Inter. This is a visual breaking change.
 | `Text variant="label"` | Inter (`font-label`), no longer uppercase by default. `uppercase` is off unless passed. |
 | `Text variant="label-mono"` (new) | The old mono label, for file paths, timings and IDs. |
 | `Badge` | Inter by default; `mono` keeps the mono face. `uppercase` is unchanged. |
-| `Eyebrow`, `Tabs variant="label"`, `MetricTile`, `Stat`, `NavList`, `Divider`, `DescriptionList`, `Table`, `CommandPalette`, `Card` caption, `CodeBlock` heading | Sentence case in `font-label`. `TerminalOutput` keeps mono but drops uppercase. |
-| `SectionHeader` | The tag badge is no longer uppercase; `metaUppercase` defaults to `false`. |
-| `Box` | `height="below-appbar"`: the viewport under an `md` AppBar (4rem). |
+| `Eyebrow`, `Tabs variant="label"`, `MetricTile`, `Stat`, `NavList`, `Divider`, `DescriptionList`, `Table`, `CommandPalette`, `Card` caption | Sentence case in `font-label`. `TerminalOutput` keeps mono but drops uppercase. |
+| `SectionHeader` | The tag badge is no longer uppercase. `meta` is a sans label; `metaMono` keeps the mono face for data, and `metaUppercase` defaults to `false`. |
+| `CodeBlock` | The header stays mono (it's usually a file name). With no `title`, the language shows by name (`ts` → TypeScript, `go` → Go). |
+| `Tabs` | String `badge`s render as written: pass sentence case ("New"). |
+| `Box` | `height="below-appbar"`: the viewport under an `md` AppBar. `AppBar md` and `Box` both read `--spacing-appbar`, so they can't drift apart. |
 | Tokens | `--font-label`, `--text-label` (0.75rem, 500). |
+
+## What's new in 0.5.0
+
+| Component | Added |
+|---|---|
+| `UmlDiagram` | `onNodeClick`: every class box becomes a focusable button named after the class, activated by click, Enter or Space. Without it the diagram renders as before. |
 
 ## What's new in 0.4.0
 
@@ -415,7 +423,7 @@ A generic surface. Polymorphic, default `div`.
 | `border` | `'none' \| 'subtle' \| 'strong'` | `'none'` |
 | `shadow` | `'none' \| 'sm' \| 'md'` | `'none'` |
 | `dimmed` | `boolean`: greys the content out and makes it `inert` (for example, a panel waiting on a runtime) | `false` |
-| `height` | `'sm' \| 'md' \| 'lg' \| 'xl' \| 'below-appbar'`: fixed height of 20, 28, 32 or 40rem, or the viewport under an `md` AppBar | none |
+| `height` | `'sm' \| 'md' \| 'lg' \| 'xl' \| 'below-appbar'`: fixed height of 20, 28, 32 or 40rem, or the viewport under an `md` AppBar (`--spacing-appbar`) | none |
 | `fill` | `boolean`: takes the parent's full height | `false` |
 | `grow` | `boolean`: takes the space left in a flex column (for example, an editor under a tab bar) | `false` |
 
@@ -755,7 +763,9 @@ A header row for a group of items: icon, dot, heading, tag, a right-aligned meta
 | `icon` | `string`: shown in an `IconTile` | none |
 | `tag` | `ReactNode`: shown as a badge | none |
 | `tagTone` | `BadgeTone` | `'neutral'` |
-| `meta` | `ReactNode` | none |
+| `meta` | `ReactNode`: a right-aligned sans label | none |
+| `metaMono` | `boolean`: mono face for a data meta (timings, IDs) | `false` |
+| `metaUppercase` | `boolean` | `false` |
 | `description` | `ReactNode`: a full-width line below | none |
 | `accent` | `StatusTone`: a 2px coloured underline instead of the hairline | none |
 

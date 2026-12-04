@@ -14,6 +14,7 @@ export type TabItem = {
   count?: ReactNode;
   /** Colour of the count pill (nav variant). */
   countTone?: BadgeTone;
+  /** A string renders as a small badge, as written: pass sentence case ("New"). */
   badge?: ReactNode;
   dot?: StatusTone;
   icon?: string;
