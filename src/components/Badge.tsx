@@ -23,6 +23,8 @@ const SHAPE = { square: 'rounded', pill: 'rounded-full' } as const;
 export type BadgeProps = NativeProps<'span', {
   tone?: BadgeTone;
   uppercase?: boolean;
+  /** Mono face for data values (timings, counts, IDs). */
+  mono?: boolean;
   size?: keyof typeof SIZE;
   /** square: 2px corners; pill: fully rounded (nav counts, eyebrows). */
   shape?: keyof typeof SHAPE;
@@ -34,9 +36,9 @@ export type BadgeProps = NativeProps<'span', {
   children: ReactNode;
 }>;
 
-export function Badge({ tone = 'neutral', uppercase, size = 'sm', shape = 'square', outlined, icon, dot, pulse, children, ...rest }: BadgeProps) {
+export function Badge({ tone = 'neutral', uppercase, mono, size = 'sm', shape = 'square', outlined, icon, dot, pulse, children, ...rest }: BadgeProps) {
   return (
-    <span {...rest} className={cx('inline-flex max-w-full items-center gap-space-2xs whitespace-nowrap font-label-mono text-label-mono', SHAPE[shape], TONE[tone], SIZE[size], outlined && 'border border-current/25', uppercase && 'uppercase')}>
+    <span {...rest} className={cx('inline-flex max-w-full items-center gap-space-2xs whitespace-nowrap', mono ? 'font-label-mono text-label-mono' : 'font-label text-label', SHAPE[shape], TONE[tone], SIZE[size], outlined && 'border border-current/25', uppercase && 'uppercase')}>
       {dot && <Dot tone={dot} pulse={pulse} />}
       {icon && <Icon name={icon} size="sm" />}
       <span className="min-w-0 truncate">{children}</span>

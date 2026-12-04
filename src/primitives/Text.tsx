@@ -7,7 +7,9 @@ const VARIANT = {
   'body-lead': 'font-body-lead text-body-lead',
   'body-md': 'font-body-md text-body-md',
   'body-sm': 'font-body-sm text-body-sm',
-  label: 'font-label-mono text-label-mono',
+  label: 'font-label text-label',
+  /** Mono label for data: file paths, timings, IDs. */
+  'label-mono': 'font-label-mono text-label-mono',
   code: 'font-code-inline text-code-inline',
   /** Inherits font and size from the parent (inline highlights inside a Heading). */
   inherit: '',
@@ -25,7 +27,7 @@ type TextOwnProps = {
   align?: keyof typeof ALIGN;
   /** Limit line length to a readable measure. */
   measure?: boolean;
-  /** Defaults to true for `label`, false otherwise. */
+  /** All caps. Off unless passed. */
   uppercase?: boolean;
   /** Decorative wavy underline (hero highlight). */
   underline?: 'wavy';
@@ -46,7 +48,6 @@ export function Text<E extends ElementType = 'p'>({
   ...rest
 }: TextProps<E>) {
   const C: ElementType = as ?? 'p';
-  const upper = uppercase ?? variant === 'label';
   return (
     <C
       {...rest}
@@ -59,7 +60,7 @@ export function Text<E extends ElementType = 'p'>({
         clamp && CLAMP[clamp],
         align && ALIGN[align],
         measure && 'max-w-prose',
-        upper && 'uppercase',
+        uppercase && 'uppercase',
         underline === 'wavy' && 'underline decoration-wavy decoration-2 decoration-brand-crimson/30 underline-offset-4',
       )}
     />

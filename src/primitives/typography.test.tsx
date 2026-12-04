@@ -36,7 +36,7 @@ describe('Text', () => {
     render(<Text as="span" variant="label" tone="danger" weight="semibold" clamp={2}>x</Text>);
     const el = screen.getByText('x');
     expect(el.tagName).toBe('SPAN');
-    expect(el).toHaveClass('font-label-mono', 'uppercase', 'text-fg-danger', 'font-semibold', 'line-clamp-2');
+    expect(el).toHaveClass('font-label', 'text-fg-danger', 'font-semibold', 'line-clamp-2');
   });
 });
 
@@ -53,9 +53,9 @@ describe('Heading', () => {
 });
 
 describe('Eyebrow, Code, CodeBlock', () => {
-  it('Eyebrow is a mono uppercase pill with a dot', () => {
+  it('Eyebrow is a sentence-case pill with a dot', () => {
     const { container } = render(<Eyebrow tone="success">New</Eyebrow>);
-    expect(container.firstChild).toHaveClass('rounded-full', 'font-label-mono', 'uppercase');
+    expect(container.firstChild).toHaveClass('rounded-full', 'font-label');
     expect(container.querySelector('.bg-brand-emerald')).not.toBeNull();
   });
   it('Code renders inline code', () => {

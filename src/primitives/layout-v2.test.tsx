@@ -12,7 +12,7 @@ describe('Heading and Text variants', () => {
       <>
         <Text align="center" measure>lead</Text>
         <Text as="span" variant="inherit" tone="brand">word</Text>
-        <Text variant="label" uppercase={false}>Mono</Text>
+        <Text variant="label-mono">Mono</Text>
       </>,
     );
     expect(screen.getByText('lead')).toHaveClass('text-center', 'max-w-prose');

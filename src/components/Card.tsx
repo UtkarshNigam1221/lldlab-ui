@@ -55,7 +55,7 @@ export function CardMedia({ pattern = 'dots', aspect = 'video', height, caption,
       {...rest}
       className={cx('relative flex min-w-0 items-center justify-center border-b border-border-subtle bg-surface-subtle', INVERSE_BAR, PATTERN[pattern], height ? HEIGHT[height] : ASPECT[aspect])}
     >
-      {caption && <span className="absolute left-space-sm top-space-sm font-label-mono text-[10px] uppercase tracking-wider text-on-surface-variant">{caption}</span>}
+      {caption && <span className="absolute left-space-sm top-space-sm font-label text-label text-on-surface-variant">{caption}</span>}
       {children}
     </div>
   );

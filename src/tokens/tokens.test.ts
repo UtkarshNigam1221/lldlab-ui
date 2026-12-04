@@ -31,3 +31,13 @@ describe('theme tokens (addendum)', () => {
     expect(css).toContain('--spacing-appbar: 4rem');
   });
 });
+
+describe('label tokens (0.6.0)', () => {
+  it('defines a sentence-case label in the body font next to label-mono', () => {
+    expect(css).toContain('--font-label: var(--font-inter)');
+    expect(css).toMatch(/--text-label:\s*0\.75rem/);
+    expect(css).toMatch(/--text-label--letter-spacing:\s*0\.005em/);
+    expect(css).toMatch(/--text-label--font-weight:\s*500/);
+    expect(css).toContain('--font-label-mono: var(--font-jetbrains-mono)');
+  });
+});

@@ -28,7 +28,7 @@ export function MetricTile({ label, value, tone = 'neutral', icon, hint, hintTon
   }
   return (
     <div {...rest} className="flex min-w-0 flex-col gap-space-2xs rounded-lg bg-surface-subtle p-space-sm">
-      <span className="flex min-w-0 items-center gap-space-2xs font-label-mono text-label-mono uppercase text-on-surface-variant">
+      <span className="flex min-w-0 items-center gap-space-2xs font-label text-label text-on-surface-variant">
         {icon && <Icon name={icon} size="sm" />}
         <span className="truncate">{label}</span>
       </span>

@@ -20,7 +20,7 @@ export function DescriptionList({ items, layout = 'stacked', mono, ...rest }: De
     <dl {...rest} className={cx('min-w-0', LAYOUT[layout])}>
       {items.map((item, i) => (
         <div key={i} className={cx('min-w-0', layout === 'inline' && 'sm:contents')}>
-          <dt className="font-label-mono text-label-mono uppercase text-on-surface-variant">{item.term}</dt>
+          <dt className="font-label text-label text-on-surface-variant">{item.term}</dt>
           <dd className={cx('min-w-0 text-on-surface wrap-break-word', mono ? 'font-code-inline text-code-inline' : 'font-body-md text-body-md')}>{item.detail}</dd>
         </div>
       ))}

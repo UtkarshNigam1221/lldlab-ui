@@ -48,7 +48,7 @@ export const PatternDetail: Story = () => {
           >
             <Stack gap="lg">
               <Breadcrumbs items={[{ label: 'Patterns', href: '#' }, { label: 'Behavioral', href: '#' }, { label: 'Strategy' }]} />
-              <Stack direction="row" gap="xs" wrap><Badge tone="info" uppercase>Behavioral</Badge><Badge tone="success" icon="verified">GoF classic</Badge></Stack>
+              <Stack direction="row" gap="xs" wrap><Badge tone="info">Behavioral</Badge><Badge tone="success" icon="verified">GoF classic</Badge></Stack>
               <Heading level={1}>Strategy Pattern</Heading>
               <Text variant="body-lead" tone="muted" measure>Define a family of algorithms, encapsulate each one, and make them interchangeable.</Text>
               <Stack direction="row" gap="sm" wrap><Button variant="brand" icon="bolt">Start Practicing</Button><Button variant="secondary" icon="bookmark">Bookmark</Button><Button variant="secondary" icon="share">Share</Button></Stack>

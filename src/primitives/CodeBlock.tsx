@@ -64,8 +64,8 @@ export function CodeBlock({ language, highlight, title, meta, actions, lineNumbe
   return (
     <figure {...rest} data-theme={tone === 'dark' ? 'dark' : undefined} className={cx('min-w-0 max-w-full overflow-hidden', !bare && cx('rounded-xl', t.root))}>
       {!bare && (heading || meta || actions) && (
-        <figcaption className={cx('flex min-w-0 flex-wrap items-center gap-space-sm border-b px-space-md py-space-xs font-label-mono text-label-mono', t.header)}>
-          {heading && <span className={cx('min-w-0 truncate', !title && 'uppercase')}>{heading}</span>}
+        <figcaption className={cx('flex min-w-0 flex-wrap items-center gap-space-sm border-b px-space-md py-space-xs font-label text-label', t.header)}>
+          {heading && <span className="min-w-0 truncate">{heading}</span>}
           {meta}
           {actions && <span className="ml-auto flex shrink-0 items-center gap-space-xs">{actions}</span>}
         </figcaption>

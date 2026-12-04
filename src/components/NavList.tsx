@@ -32,7 +32,7 @@ export function NavList({ label, items, current, heading, variant = 'sidebar', .
   const v = VARIANT[variant];
   return (
     <nav {...rest} aria-label={label} className="min-w-0">
-      {heading && <p className="px-space-sm pb-space-xs font-label-mono text-label-mono uppercase text-on-surface-variant">{heading}</p>}
+      {heading && <p className="px-space-sm pb-space-xs font-label text-label text-on-surface-variant">{heading}</p>}
       <ul className="flex min-w-0 flex-col gap-space-2xs">
         {items.map((item) => {
           const active = item.id === current;

@@ -20,7 +20,7 @@ export function Divider({ orientation = 'horizontal', label, spacing = 'none', .
     return (
       <div {...rest} role="separator" aria-orientation="horizontal" className={cx('flex w-full min-w-0 items-center gap-space-sm', SPACE_Y[spacing])}>
         <span className="h-px flex-1 bg-border-subtle" />
-        <span className="shrink-0 font-label-mono text-label-mono uppercase text-on-surface-variant">{label}</span>
+        <span className="shrink-0 font-label text-label text-on-surface-variant">{label}</span>
         <span className="h-px flex-1 bg-border-subtle" />
       </div>
     );

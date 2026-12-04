@@ -151,7 +151,7 @@ export const ProblemsDirectory: Story = () => {
                 <Stack gap="md">
                   <Card tone="inverse">
                     <Stack direction="row" justify="between" align="center" wrap>
-                      <Badge tone="warning" uppercase>Daily challenge</Badge>
+                      <Badge tone="warning">Daily challenge</Badge>
                       <Countdown until={new Date(Date.now() + 5.4 * 3600_000)} label="Resets in" />
                     </Stack>
                     <Heading level={3} size="sm" tone="inverse">Thread-safe LRU cache</Heading>
@@ -217,7 +217,7 @@ export const ProblemWorkspace: Story = () => {
             <Stack gap="md">
               <Stack direction="row" gap="sm" align="center" wrap>
                 <TextLink href="#problems" icon="arrow_back" size="sm" tone="muted">Problems</TextLink>
-                <Badge tone="info" uppercase>Active session</Badge>
+                <Badge tone="info">Active session</Badge>
                 <Countdown direction="up" seconds={2535} label="Session time" />
                 <Badge tone="success" dot="success" pulse>Runtime Ready</Badge>
               </Stack>
@@ -279,7 +279,7 @@ export const ProblemEditor: Story = () => {
               <Workbench.Toggle panel="left" />
               <Breadcrumbs items={[{ label: 'Problems', href: '#' }, { label: 'Parking lot' }]} />
               <Show above="md">
-                <Badge tone="warning" uppercase>Intermediate</Badge>
+                <Badge tone="warning">Intermediate</Badge>
                 <SegmentedControl label="Language" value={lang} onChange={setLang} options={[{ value: 'go', label: 'Go', dot: 'success' }, { value: 'ts', label: 'TS' }]} />
                 <Countdown direction="up" seconds={1453} label="Elapsed" />
                 <Button size="sm" variant="secondary" icon="play_arrow">Run Tests <Kbd>⌘R</Kbd></Button>

@@ -57,7 +57,7 @@ describe('SectionHeader', () => {
   it('renders a heading with tag and meta', () => {
     render(<SectionHeader title="Tier 1" dot="success" tag="Core" meta="4 Problems Listed" />);
     expect(screen.getByRole('heading', { level: 2, name: 'Tier 1' })).toBeInTheDocument();
-    expect(screen.getByText('Core').parentElement).toHaveClass('uppercase');
+    expect(screen.getByText('Core').parentElement).not.toHaveClass('uppercase');
     expect(screen.getByText('4 Problems Listed')).toBeInTheDocument();
   });
 });

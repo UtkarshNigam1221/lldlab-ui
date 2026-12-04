@@ -27,7 +27,7 @@ export function TerminalOutput({ lines, title, status, maxHeight = 'md', ...rest
   return (
     <figure {...rest} className="min-w-0 max-w-full overflow-hidden rounded-xl bg-brand-obsidian">
       {(title || status) && (
-        <figcaption className="flex min-w-0 items-center justify-between gap-space-sm border-b border-white/10 px-space-md py-space-xs font-label-mono text-label-mono uppercase text-slate-300">
+        <figcaption className="flex min-w-0 items-center justify-between gap-space-sm border-b border-white/10 px-space-md py-space-xs font-label-mono text-label-mono text-slate-300">
           <span className="truncate">{title}</span>
           {status}
         </figcaption>

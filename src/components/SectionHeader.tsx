@@ -31,13 +31,13 @@ export type SectionHeaderProps = NativeProps<'div', {
   metaUppercase?: boolean;
 }>;
 
-export function SectionHeader({ title, level = 2, dot, tag, tagTone = 'neutral', meta, description, icon, accent, size = 'sm', divider = true, metaUppercase = true, ...rest }: SectionHeaderProps) {
+export function SectionHeader({ title, level = 2, dot, tag, tagTone = 'neutral', meta, description, icon, accent, size = 'sm', divider = true, metaUppercase = false, ...rest }: SectionHeaderProps) {
   return (
     <div {...rest} className={cx('flex min-w-0 flex-wrap items-center gap-x-space-sm gap-y-space-xs pb-space-sm', accent ? ACCENT[accent] : divider && 'border-b border-border-subtle')}>
       {icon && <IconTile icon={icon} size="sm" tone={accent ?? 'neutral'} />}
       {dot && <Dot tone={dot} size={divider ? 'md' : 'lg'} />}
       <Heading level={level} size={size}>{title}</Heading>
-      {tag && <Badge tone={tagTone} uppercase>{tag}</Badge>}
+      {tag && <Badge tone={tagTone}>{tag}</Badge>}
       {meta && <span className={cx('ml-auto min-w-0 max-w-full truncate font-label-mono text-label-mono text-on-surface-variant', metaUppercase && 'uppercase')}>{meta}</span>}
       {description && <p className="basis-full font-body-sm text-body-sm text-on-surface-variant wrap-break-word">{description}</p>}
     </div>

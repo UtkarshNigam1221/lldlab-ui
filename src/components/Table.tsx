@@ -30,13 +30,13 @@ export function Table({ caption, showCaption, columns, rows, rowKey, density = '
       className="min-w-0 max-w-full overflow-x-auto rounded-xl border border-border-subtle focus-visible:outline-2 focus-visible:outline-brand-cobalt"
     >
       <table className="w-full border-collapse font-body-sm text-body-sm text-on-surface">
-        <caption className={showCaption ? 'caption-top px-space-md py-space-sm text-start font-label-mono text-label-mono uppercase text-on-surface-variant' : 'sr-only'}>
+        <caption className={showCaption ? 'caption-top px-space-md py-space-sm text-start font-label text-label text-on-surface-variant' : 'sr-only'}>
           {caption}
         </caption>
         <thead className="bg-surface-subtle">
           <tr>
             {columns.map((c) => (
-              <th key={c.key} scope="col" className={cx('border-b border-border-subtle font-label-mono text-label-mono uppercase text-on-surface-variant', PAD[density], ALIGN[c.align ?? 'start'], WIDTH[c.width ?? 'auto'])}>
+              <th key={c.key} scope="col" className={cx('border-b border-border-subtle font-label text-label text-on-surface-variant', PAD[density], ALIGN[c.align ?? 'start'], WIDTH[c.width ?? 'auto'])}>
                 {c.header}
               </th>
             ))}

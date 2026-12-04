@@ -118,9 +118,9 @@ describe('controls (0.3.0)', () => {
     expect(b).toHaveClass('bg-surface-subtle');
     expect(b.firstElementChild).toHaveAttribute('aria-hidden', 'true');
   });
-  it('Tabs label: mono uppercase with cobalt active underline and no list rule', () => {
+  it('Tabs label: sentence-case label with cobalt active underline and no list rule', () => {
     const { container } = render(<Tabs label="Ws" variant="label" value="a" onChange={() => {}} items={[{ id: 'a', label: 'Spec' }]} />);
-    expect(screen.getByRole('tab')).toHaveClass('font-label-mono', 'uppercase', 'border-brand-cobalt');
+    expect(screen.getByRole('tab')).toHaveClass('font-label', 'border-brand-cobalt');
     expect(container.firstElementChild!.className).not.toMatch(/border-b\b/);
   });
   it('Button xs, raised and slate', () => {

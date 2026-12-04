@@ -35,7 +35,7 @@ export const PatternLibrary: Story = () => (
           {PATTERNS.map((p) => (
             <Card key={p.name} interactive as="a" href={`#${p.name}`}>
               <Card.Media><Icon name="deployed_code" size="lg" tone="muted" /></Card.Media>
-              <Stack direction="row" gap="xs"><Badge tone={p.tone} uppercase>{p.level}</Badge><Badge>{p.family}</Badge></Stack>
+              <Stack direction="row" gap="xs"><Badge tone={p.tone}>{p.level}</Badge><Badge>{p.family}</Badge></Stack>
               <Heading level={3} size="sm">{p.name}</Heading>
               <ProgressBar label="Completed" value={p.name.length % 4} max={4} tone="success" />
             </Card>

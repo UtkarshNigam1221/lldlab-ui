@@ -18,7 +18,7 @@ export function Eyebrow({ tone = 'brand', pulse, variant = 'pill', dot = true, c
   // On the cobalt tint, #2563EB falls just under AA; the badge blue keeps it readable.
   const text = variant === 'tinted' && tone === 'brand' ? 'text-badge-intermediate-text' : TEXT[tone];
   return (
-    <span {...rest} className={cx('inline-flex max-w-full items-center gap-space-xs font-label-mono text-label-mono uppercase', text, VARIANT[variant])}>
+    <span {...rest} className={cx('inline-flex max-w-full items-center gap-space-xs font-label text-label', text, VARIANT[variant])}>
       {dot && <Dot tone={tone} pulse={pulse} data-dot="" />}
       <span className="truncate">{children}</span>
     </span>
