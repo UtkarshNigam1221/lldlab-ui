@@ -12,7 +12,7 @@ describe('Heading and Text variants', () => {
       <>
         <Text align="center" measure>lead</Text>
         <Text as="span" variant="inherit" tone="brand">word</Text>
-        <Text variant="label" uppercase={false}>Mono</Text>
+        <Text variant="label-mono">Mono</Text>
       </>,
     );
     expect(screen.getByText('lead')).toHaveClass('text-center', 'max-w-prose');
@@ -66,7 +66,7 @@ describe('AppBar', () => {
     render(<AppBar start={<span>logo</span>} center={<span>search</span>} end={<span>me</span>} />);
     const header = screen.getByRole('banner');
     expect(header).toHaveClass('sticky', 'top-0', 'backdrop-blur-md', 'z-40');
-    expect(header.firstElementChild).toHaveClass('h-16', 'max-w-7xl');
+    expect(header.firstElementChild).toHaveClass('h-appbar', 'max-w-7xl');
     expect(header).toHaveTextContent('logosearchme');
   });
   it('fixed, small, opaque and full width', () => {
@@ -75,5 +75,16 @@ describe('AppBar', () => {
     expect(header).toHaveClass('fixed', 'bg-surface-elevated');
     expect(header.firstElementChild).toHaveClass('h-12');
     expect(header.firstElementChild).not.toHaveClass('max-w-7xl');
+  });
+});
+
+describe('below-appbar height', () => {
+  it('Box below-appbar fills the viewport under the app bar, from the shared token', () => {
+    render(<Box height="below-appbar" data-testid="b" />);
+    expect(screen.getByTestId('b')).toHaveClass('h-[calc(100dvh-var(--spacing-appbar))]');
+  });
+  it('a md AppBar takes its height from the same token', () => {
+    const { container } = render(<AppBar start="x" />);
+    expect(container.querySelector('.h-appbar')).not.toBeNull();
   });
 });

@@ -127,6 +127,7 @@
   --font-body-md: var(--font-inter);
   --font-body-sm: var(--font-inter);
   --font-button-text: var(--font-inter);
+  --font-label: var(--font-inter);
   --font-label-mono: var(--font-jetbrains-mono);
   --font-code-inline: var(--font-jetbrains-mono);
 }
@@ -165,6 +166,10 @@
   --text-body-sm--line-height: 1.5;
   --text-body-sm--letter-spacing: 0;
   --text-body-sm--font-weight: 400;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.33;
+  --text-label--letter-spacing: 0.005em;
+  --text-label--font-weight: 500;
   --text-label-mono: 0.75rem;
   --text-label-mono--line-height: 1.2;
   --text-label-mono--letter-spacing: 0.08em;

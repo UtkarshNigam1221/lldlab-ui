@@ -3,7 +3,7 @@ import { cx } from '../internal/cx';
 import type { NativeProps } from '../internal/poly';
 
 const POSITION = { sticky: 'sticky top-0', fixed: 'fixed inset-x-0 top-0', static: 'relative' } as const;
-const HEIGHT = { sm: 'h-12', md: 'h-16' } as const;
+const HEIGHT = { sm: 'h-12', md: 'h-appbar' } as const;
 const DIVIDER = { shadow: 'shadow-appbar', border: 'border-b border-border-subtle' } as const;
 
 export type AppBarProps = NativeProps<'header', {
@@ -12,7 +12,7 @@ export type AppBarProps = NativeProps<'header', {
   center?: ReactNode;
   end?: ReactNode;
   blur?: boolean;
-  /** md (64px) matches --spacing-appbar, which Split stickyOffset="appbar" clears. */
+  /** md is --spacing-appbar (64px), which Split stickyOffset="appbar" and Box height="below-appbar" clear. */
   height?: keyof typeof HEIGHT;
   /** Constrain the content to the 80rem page column. */
   contained?: boolean;

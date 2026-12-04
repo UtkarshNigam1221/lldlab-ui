@@ -14,6 +14,7 @@ export type TabItem = {
   count?: ReactNode;
   /** Colour of the count pill (nav variant). */
   countTone?: BadgeTone;
+  /** A string renders as a small badge, as written: pass sentence case ("New"). */
   badge?: ReactNode;
   dot?: StatusTone;
   icon?: string;
@@ -62,7 +63,7 @@ const VARIANT = {
   // Workspace tabs: mono caps, cobalt underline on the active tab, no rule under the list.
   label: {
     list: 'flex min-w-0 max-w-full gap-space-md overflow-x-auto [scrollbar-width:none]',
-    tab: 'inline-flex shrink-0 items-center gap-space-xs whitespace-nowrap border-b-2 py-space-sm font-label-mono text-label-mono uppercase transition-colors',
+    tab: 'inline-flex shrink-0 items-center gap-space-xs whitespace-nowrap border-b-2 py-space-sm font-label text-label transition-colors',
     active: 'border-brand-cobalt text-fg-brand',
     idle: 'border-transparent text-on-surface-variant hover:text-on-surface',
   },
@@ -83,7 +84,7 @@ function TabBody({ item, variant, active }: { item: TabItem; variant: Variant; a
       {item.icon && <Icon name={item.icon} size="ms" />}
       {item.label}
       {count}
-      {item.badge && (typeof item.badge === 'string' ? <Badge size="xs" tone="subtle" uppercase>{item.badge}</Badge> : item.badge)}
+      {item.badge && (typeof item.badge === 'string' ? <Badge size="xs" tone="subtle">{item.badge}</Badge> : item.badge)}
       {item.dot && !leadingDot && <Dot tone={item.dot} />}
     </>
   );

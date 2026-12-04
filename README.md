@@ -12,9 +12,9 @@ Design-system components for [LLD Lab](https://lldlab.com), built for React 19 a
 
 ## Table of contents
 
-**Quick links:** [What's new in 0.4.0](#whats-new-in-040) · [Install](#install) · [Setup](#setup) · [Component index](#component-index) · [Mobile navigation](#mobile-navigation) · [Design tokens](#design-tokens) · [Troubleshooting](#troubleshooting)
+**Quick links:** [What's new in 0.6.0](#whats-new-in-060) · [Install](#install) · [Setup](#setup) · [Component index](#component-index) · [Mobile navigation](#mobile-navigation) · [Design tokens](#design-tokens) · [Troubleshooting](#troubleshooting)
 
-1. [What's new in 0.4.0](#whats-new-in-040) · [0.3.0](#whats-new-in-030)
+1. [What's new in 0.6.0](#whats-new-in-060) · [0.5.0](#whats-new-in-050) · [0.4.0](#whats-new-in-040) · [0.3.0](#whats-new-in-030)
 1. [Install](#install)
 2. [Setup](#setup)
    - [1. Styles](#1-styles) · [2. Fonts](#2-fonts) · [3. Icons](#3-icons) · [4. Use it](#4-use-it)
@@ -37,6 +37,28 @@ Design-system components for [LLD Lab](https://lldlab.com), built for React 19 a
 11. [License](#license)
 
 ---
+
+## What's new in 0.6.0
+
+Labels are sentence case in Inter. This is a visual breaking change.
+
+| Component | Change |
+|---|---|
+| `Text variant="label"` | Inter (`font-label`), no longer uppercase by default. `uppercase` is off unless passed. |
+| `Text variant="label-mono"` (new) | The old mono label, for file paths, timings and IDs. |
+| `Badge` | Inter by default; `mono` keeps the mono face. `uppercase` is unchanged. |
+| `Eyebrow`, `Tabs variant="label"`, `MetricTile`, `Stat`, `NavList`, `Divider`, `DescriptionList`, `Table`, `CommandPalette`, `Card` caption | Sentence case in `font-label`. `TerminalOutput` keeps mono but drops uppercase. |
+| `SectionHeader` | The tag badge is no longer uppercase. `meta` is a sans label; `metaMono` keeps the mono face for data, and `metaUppercase` defaults to `false`. |
+| `CodeBlock` | The header stays mono (it's usually a file name). With no `title`, the language shows by name (`ts` → TypeScript, `go` → Go). |
+| `Tabs` | String `badge`s render as written: pass sentence case ("New"). |
+| `Box` | `height="below-appbar"`: the viewport under an `md` AppBar. `AppBar md` and `Box` both read `--spacing-appbar`, so they can't drift apart. |
+| Tokens | `--font-label`, `--text-label` (0.75rem, 500). |
+
+## What's new in 0.5.0
+
+| Component | Added |
+|---|---|
+| `UmlDiagram` | `onNodeClick`: every class box becomes a focusable button named after the class, activated by click, Enter or Space. Without it the diagram renders as before. |
 
 ## What's new in 0.4.0
 
@@ -401,7 +423,7 @@ A generic surface. Polymorphic, default `div`.
 | `border` | `'none' \| 'subtle' \| 'strong'` | `'none'` |
 | `shadow` | `'none' \| 'sm' \| 'md'` | `'none'` |
 | `dimmed` | `boolean`: greys the content out and makes it `inert` (for example, a panel waiting on a runtime) | `false` |
-| `height` | `'sm' \| 'md' \| 'lg' \| 'xl'`: fixed height of 20, 28, 32 or 40rem | none |
+| `height` | `'sm' \| 'md' \| 'lg' \| 'xl' \| 'below-appbar'`: fixed height of 20, 28, 32 or 40rem, or the viewport under an `md` AppBar (`--spacing-appbar`) | none |
 | `fill` | `boolean`: takes the parent's full height | `false` |
 | `grow` | `boolean`: takes the space left in a flex column (for example, an editor under a tab bar) | `false` |
 
@@ -548,16 +570,16 @@ Body text. Polymorphic, default `p`.
 
 | Prop | Type | Default |
 |---|---|---|
-| `variant` | `'body-lead' \| 'body-md' \| 'body-sm' \| 'label' \| 'code' \| 'inherit'` (`inherit` keeps the parent's font and size, e.g. a highlighted word inside a `Heading`) | `'body-md'` |
+| `variant` | `'body-lead' \| 'body-md' \| 'body-sm' \| 'label' \| 'label-mono' \| 'code' \| 'inherit'` (`inherit` keeps the parent's font and size, e.g. a highlighted word inside a `Heading`) | `'body-md'` |
 | `tone` | `Tone` | `'default'` |
 | `weight` | `'regular' \| 'medium' \| 'semibold'` | `'regular'` |
 | `truncate` | `boolean`: a single line with an ellipsis | `false` |
 | `clamp` | `1 \| 2 \| 3 \| 4`: the number of lines before an ellipsis | none |
 | `align` | `'start' \| 'center' \| 'end'` | none |
 | `measure` | `boolean`: limit the line length to a readable width | `false` |
-| `uppercase` | `boolean` | `true` for `label`, `false` otherwise |
+| `uppercase` | `boolean` | `false` |
 
-`label` is JetBrains Mono in uppercase. Long words wrap instead of overflowing.
+`label` is Inter at 0.75rem in sentence case; `label-mono` is JetBrains Mono for data. Long words wrap instead of overflowing.
 
 ```tsx
 <Text variant="body-sm" tone="muted" clamp={2}>{summary}</Text>
@@ -581,7 +603,7 @@ Body text. Polymorphic, default `p`.
 
 #### `Eyebrow`
 
-A small uppercase pill with a status dot, used above hero headings.
+A small pill with a status dot, used above hero headings.
 
 | Prop | Type | Default |
 |---|---|---|
@@ -678,12 +700,13 @@ A small coloured status dot, always decorative.
 | `tone` | `BadgeTone` | `'neutral'` |
 | `size` | `'sm' \| 'md'` | `'sm'` |
 | `uppercase` | `boolean` | `false` |
+| `mono` | `boolean`: mono face for data values (timings, counts, IDs) | `false` |
 | `icon` | `string`: a leading icon | none |
 | `dot` | `StatusTone`: a leading status dot | none |
 | `pulse` | `boolean`: pulses the dot | `false` |
 
 ```tsx
-<Badge tone="success" uppercase>Beginner</Badge>
+<Badge tone="success">Beginner</Badge>
 ```
 
 #### `Chip`
@@ -738,9 +761,11 @@ A header row for a group of items: icon, dot, heading, tag, a right-aligned meta
 | `size` | `'sm' \| 'md'` (the heading size) | `'sm'` |
 | `dot` | `StatusTone` | none |
 | `icon` | `string`: shown in an `IconTile` | none |
-| `tag` | `ReactNode`: shown as an uppercase badge | none |
+| `tag` | `ReactNode`: shown as a badge | none |
 | `tagTone` | `BadgeTone` | `'neutral'` |
-| `meta` | `ReactNode` | none |
+| `meta` | `ReactNode`: a right-aligned sans label | none |
+| `metaMono` | `boolean`: mono face for a data meta (timings, IDs) | `false` |
+| `metaUppercase` | `boolean` | `false` |
 | `description` | `ReactNode`: a full-width line below | none |
 | `accent` | `StatusTone`: a 2px coloured underline instead of the hairline | none |
 
@@ -835,7 +860,7 @@ All other children go into the padded body, whatever their order in the JSX.
 ```tsx
 <Card as={Link} href="/problem/singleton" interactive>
   <Card.Media pattern="dots"><Icon name="deployed_code" size="lg" tone="muted" /></Card.Media>
-  <Badge tone="success" uppercase>Beginner</Badge>
+  <Badge tone="success">Beginner</Badge>
   <Heading level={3} size="sm">Singleton logger</Heading>
   <Card.Footer><Text variant="label" tone="muted">4 languages</Text></Card.Footer>
 </Card>
@@ -1530,7 +1555,7 @@ For sticky side rails under a sticky `AppBar`, use `Split sticky stickyOffset="a
 | Borders | `--color-border-subtle`, `-border-strong` |
 | Badges | `--color-badge-{beginner,intermediate,amber,advanced}-{bg,text}` |
 | Spacing | `--spacing-space-{2xs,xs,sm,md,lg,xl,2xl}`, `--spacing-gutter-fluid`, `--spacing-section-{md,lg,xl}` |
-| Type | `--text-{display,headline-xl,headline-lg,headline-md,headline-sm,body-lead,body-md,body-sm,label-mono,code-inline,button-text}` |
+| Type | `--text-{display,headline-xl,headline-lg,headline-md,headline-sm,body-lead,body-md,body-sm,label,label-mono,code-inline,button-text}` |
 | Code (syntax highlighting) | `--color-code-{keyword,string,number,comment,function,type,punctuation,plain}`, `--color-code-bg-subtle`; the `code-subtle` utility swaps them for a light surface |
 | Diff | `--color-diff-{add,del}-{bg,fg}` |
 | App bar | `--spacing-appbar` (4rem, the md `AppBar` height used by `stickyOffset="appbar"`) |

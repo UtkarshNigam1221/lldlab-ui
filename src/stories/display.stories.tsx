@@ -7,7 +7,7 @@ export default { title: 'Display' };
 export const BadgesChipsDots: Story = () => (
   <Stack gap="md">
     <Stack direction="row" gap="xs" wrap>
-      {(['neutral', 'brand', 'success', 'warning', 'danger', 'info'] as const).map((t) => <Badge key={t} tone={t} uppercase>{t}</Badge>)}
+      {(['neutral', 'brand', 'success', 'warning', 'danger', 'info'] as const).map((t) => <Badge key={t} tone={t}>{t[0].toUpperCase() + t.slice(1)}</Badge>)}
     </Stack>
     <Stack direction="row" gap="xs" wrap>
       <Chip icon="category">Creational</Chip>
@@ -25,7 +25,7 @@ export const Cards: Story = () => (
   <Grid cols={{ md: 2, xl: 3 }}>
     <Card interactive as="a" href="#singleton">
       <Card.Media pattern="dots"><Icon name="deployed_code" size="lg" tone="muted" /></Card.Media>
-      <Stack direction="row" gap="xs"><Badge tone="success" uppercase>Beginner</Badge><Badge>Creational</Badge></Stack>
+      <Stack direction="row" gap="xs"><Badge tone="success">Beginner</Badge><Badge>Creational</Badge></Stack>
       <Heading level={3} size="sm">Singleton logger</Heading>
       <Text variant="body-sm" tone="muted" clamp={2}>Ensure a class has only one instance and provide a global point of access to it. {LONG_WORD}</Text>
       <Card.Footer><Text variant="label" tone="muted">4 languages</Text><Icon name="arrow_forward" size="sm" /></Card.Footer>

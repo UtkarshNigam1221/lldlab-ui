@@ -96,7 +96,7 @@ export function ProblemCard({ p, index }: { p: Problem; index: number }) {
     <Card as="a" href={`#${p.slug}`} interactive padding="md">
       <Stack direction="row" gap="xs" wrap align="center">
         <Text as="span" variant="label" tone="muted">System #{String(index + 1).padStart(2, '0')}</Text>
-        <Badge tone={DIFF[p.difficulty]} uppercase>{p.difficulty}</Badge>
+        <Badge tone={DIFF[p.difficulty]}>{p.difficulty}</Badge>
       </Stack>
       <Heading level={3} size="sm">{p.title}</Heading>
       <Text variant="body-sm" tone="muted" clamp={2}>{p.summary}</Text>

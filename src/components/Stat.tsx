@@ -16,7 +16,7 @@ export function Stat({ icon, label, value, variant = 'plain', iconTone = 'muted'
         <Icon name={icon} tone="inherit" />
       </span>
       <div className="min-w-0">
-        <p className="truncate font-label-mono text-label-mono uppercase leading-none text-on-surface-variant">{label}</p>
+        <p className="truncate font-label text-label leading-none text-on-surface-variant">{label}</p>
         <p className="mt-space-2xs truncate font-display text-headline-sm leading-none text-ink">{value}</p>
       </div>
     </div>

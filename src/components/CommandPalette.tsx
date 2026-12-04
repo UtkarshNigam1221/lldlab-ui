@@ -99,7 +99,7 @@ export function CommandPalette({ open, onClose, query, onQueryChange, groups, pl
           {flat.length === 0 && <p className="px-space-sm py-space-md text-center font-body-sm text-body-sm text-on-surface-variant">{emptyText}</p>}
           {groups.map((g, gi) => (
             <div key={g.label} role="group" aria-labelledby={`${base}-g${gi}`}>
-              <p id={`${base}-g${gi}`} className="px-space-sm pb-space-2xs pt-space-sm font-label-mono text-label-mono uppercase text-on-surface-variant">
+              <p id={`${base}-g${gi}`} className="px-space-sm pb-space-2xs pt-space-sm font-label text-label text-on-surface-variant">
                 {g.label}
               </p>
               {g.items.map((item) => {
